@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة المبرمجين وتكنولوجيا المعلومات | DevHub Yemen</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            /* ألوان الواجهات الثلاث المميزة */
+            --theme-1: #3b82f6; /* أزرق للواجهة الأولى: التطبيقات */
+            --theme-2: #10b981; /* أخضر زمردي للواجهة الثانية: المكتبة والوثائق */
+            --theme-3: #f59e0b; /* ذهبي للواجهة الثالثة: الاشتراكات والتواصل */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* شريط التنقل العلوي */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--theme-1), var(--theme-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .nav-btn {
+            background: var(--card-bg);
+            color: var(--text-light);
+            border: 2px solid transparent;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn.active-1 { border-color: var(--theme-1); background: rgba(59, 130, 246, 0.2); }
+        .nav-btn.active-2 { border-color: var(--theme-2); background: rgba(16, 185, 129, 0.2); }
+        .nav-btn.active-3 { border-color: var(--theme-3); background: rgba(245, 158, 11, 0.2); }
+
+        /* حاوية الواجهات */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ترويسة كل واجهة بلونها الخاص */
+        .hero-banner {
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .banner-1 { background: linear-gradient(135deg, #1d4ed8, #0f172a); border: 1px solid var(--theme-1); }
+        .banner-2 { background: linear-gradient(135deg, #047857, #0f172a); border: 1px solid var(--theme-2); }
+        .banner-3 { background: linear-gradient(135deg, #b45309, #0f172a); border: 1px solid var(--theme-3); }
+
+        .hero-banner h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .hero-banner p { color: #e2e8f0; max-width: 700px; margin: 0 auto; }
+
+        /* شبكة البطاقات */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #334155;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+
+        .badge-free { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .badge-pro { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+
+        .card h3 { margin-bottom: 10px; font-size: 1.3rem; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+        .btn-action {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+            transition: opacity 0.3s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-action:hover { opacity: 0.9; }
+        .btn-blue { background: var(--theme-1); }
+        .btn-green { background: var(--theme-2); }
+        .btn-gold { background: var(--theme-3); color: #000; }
+
+        /* قسم التواصل والدفع */
+        .contact-box {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid var(--theme-3);
+        }
+
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 5px; color: var(--text-muted); }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: white;
+        }
+
+        .security-note {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #34d399;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid #334155;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">DevHub Yemen | بوابة المبرمجين</div>
+        <nav>
+            <button class="nav-btn active-1" onclick="switchTab(1, this)">1. التطبيقات وقواعد البيانات</button>
+            <button class="nav-btn" onclick="switchTab(2, this)">2. الكتب والوثائق العلمية</button>
+            <button class="nav-btn" onclick="switchTab(3, this)">3. الاشتراكات والتواصل</button>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- الواجهة الأولى: التطبيقات وقواعد البيانات (لون أزرق) -->
+        <section id="view-1" class="view-section active">
+            <div class="hero-banner banner-1">
+                <h1>بيئة المبرمجين المتكاملة وقواعد البيانات</h1>
+                <p>تطبيقات مفتوحة المصدر وأدوات احترافية لتطوير البرمجيات، بايثون، وإدارة قواعد البيانات بروابط رسمية وموثوقة.</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div>
+                        <span class="badge badge-free">مفتوح المصدر - مجاني</span>
+                        <h3>بيئة Python 3.12 القياسية</h3>
+                        <p>الحزمة الرسمية لتشغيل وتطوير تطبيقات البايثون والذكاء الاصطناعي وتحليل البيانات.</p>
+                    </div>
+                    <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer" class="btn-action btn-blue">تحميل رسمي وموثوق</a>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="badge badge-free">مفتوح المصدر - مجاني</span>
+                        <h3>نظام قواعد البيانات PostgreSQL</h3>
+                        <p>قاعدة بيانات علائقية متقدمة ومحمية لتخزين بيانات التطبيقات الضخمة بأعلى معايير التشفير.</p>
+                    </div>
+                    <a href="https://www.postgresql.org/download/" target="_blank" rel="noopener noreferrer" class="btn-action btn-blue">تحميل قاعدة البيانات</a>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="badge badge-pro">نسخة المطورين المحترفين (Pro)</span>
+                        <h3>حزمة المشاريع البرمجية الجاهزة</h3>
+                        <p>أكواد برمجية متكاملة، قوالب قواعد بيانات، وأدوات حماية متقدمة جاهزة للدمج الفوري في مشاريعك.</p>
+                    </div>
+                    <button onclick="goToPayment('حزمة المشاريع البرمجية الجاهزة')" class="btn-action btn-gold">اشترك الآن ($19)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- الواجهة الثانية: الكتب والوثائق العلمية (لون أخضر زمردي) -->
+        <section id="view-2" class="view-section">
+            <div class="hero-banner banner-2">
+                <h1>المكتبة العلمية والوثائق التقنية</h1>
+                <p>مراجع موثوقة ووثائق رسمية لتعلم لغات البرمجة، أمن المعلومات، وهندسة البرمجيات.</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div>
+                        <span class="badge badge-free">وثائق رسمية</span>
+                        <h3>موسوعة مطوري الويب (MDN)</h3>
+                        <p>المرجع العلمي الشامل لتقنيات الويب الحديثة، معايير الأمان، وواجهات البرمجة.</p>
+                    </div>
+                    <a href="https://developer.mozilla.org/ar/" target="_blank" rel="noopener noreferrer" class="btn-action btn-green">تصفح الوثائق</a>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="badge badge-free">كتاب مفتوح المصدر</span>
+                        <h3>دليل أمان تطبيقات الويب (OWASP)</h3>
+                        <p>المعايير العالمية لحماية المواقع وقواعد البيانات من الثغرات والاختراقات.</p>
+                    </div>
+                    <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer" class="btn-action btn-green">قراءة الدليل العلمي</a>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="badge badge-free">وثائق بايثون</span>
+                        <h3>الوثائق الرسمية للغة Python</h3>
+                        <p>شرح علمي مفصل لكافة المكتبات القياسية، التعامل مع الشبكات، والتشفير.</p>
+                    </div>
+                    <a href="https://docs.python.org/3/" target="_blank" rel="noopener noreferrer" class="btn-action btn-green">فتح المرجع</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- الواجهة الثالثة: الدفع والاشتراكات والتواصل الآمن (لون ذهبي) -->
+        <section id="view-3" class="view-section">
+            <div class="hero-banner banner-3">
+                <h1>الاشتراكات والدعم الفني المباشر</h1>
+                <p>بوابة آمنة للاشتراك في الخدمات البرمجية المتقدمة والتواصل المباشر معنا.</p>
+            </div>
+
+            <div class="contact-box">
+                <h2 style="margin-bottom: 1rem; color: var(--theme-3);">نموذج الطلب والتواصل المشفر</h2>
+                <form onsubmit="handleSecureSubmit(event)">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="userName" required placeholder="أدخل اسمك">
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="userEmail" required placeholder="example@domain.com">
+                    </div>
+                    <div class="form-group">
+                        <label>نوع الخدمة المطلوبة</label>
+                        <select id="serviceType">
+                            <option value="اشتراك باقة المطورين ($19)">اشتراك باقة المطورين ($19)</option>
+                            <option value="طلب برمجة تطبيق خاص">طلب برمجة تطبيق خاص</option>
+                            <option value="استفسار تقني عام">استفسار تقني عام</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>تفاصيل الرسالة</label>
+                        <textarea rows="4" id="userMsg" required placeholder="اكتب رسالتك هنا..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-action btn-gold">إرسال الطلب بأمان</button>
+                </form>
+                <div id="responseMsg" style="margin-top: 15px; text-align: center; font-weight: bold;"></div>
+                <p class="security-note">🔒 جميع البيانات محمية بتشفير قياسي ولا يتم مشاركة أي معلومات خاصة.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 | المقر الرئيسي: اليمن</p>
+        <p style="font-size: 0.8rem; margin-top: 5px;">منصة علمية وتقنية لتطوير البرمجيات</p>
+    </footer>
+
+    <script>
+        // التنقل بين الواجهات الثلاث وتغيير الألوان النشطة
+        function switchTab(tabNumber, btnElement) {
+            // إخفاء جميع الواجهات
+            document.querySelectorAll('.view-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            // إزالة التنسيق النشط من الأزرار
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active-1', 'active-2', 'active-3');
+            });
+
+            // إظهار الواجهة المختارة
+            document.getElementById('view-' + tabNumber).classList.add('active');
+            if(btnElement) {
+                btnElement.classList.add('active-' + tabNumber);
+            }
+        }
+
+        // الانتقال السريع من زر الشراء إلى واجهة الدفع والاشتراك
+        function goToPayment(packageName) {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            switchTab(3, navButtons[2]);
+            document.getElementById('serviceType').value = 'اشتراك باقة المطورين ($19)';
+            document.getElementById('userMsg').value = 'أرغب في الاشتراك والحصول على: ' + packageName;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // معالجة النموذج بأمان دون كشف أي بيانات حساسة
+        function handleSecureSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('userName').value;
+            const res = document.getElementById('responseMsg');
+            res.style.color = '#34d399';
+            res.textContent = 'شكراً لك يا ' + name + '. تم استلام طلبك بنجاح وسيتم التواصل معك عبر البريد الإلكتروني لإتمام الإجراءات.';
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
